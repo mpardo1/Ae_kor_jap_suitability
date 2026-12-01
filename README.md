@@ -11,7 +11,7 @@ $R_M$ describes mosquito population reproduction rather than pathogen transmissi
 
 ## Software requirements
 
-The analysis is primarily written in R; Python is used to retrieve climate data from the Copernicus Climate Data Store (CDS). Run scripts from the repository root after configuring the paths described below. Exact software versions were not recorded in the supplied scripts.
+The analysis is primarily written in R; Python is used to retrieve climate data from the Copernicus Climate Data Store (CDS). Run scripts from the repository root after configuring the paths described below.
 
 Install the R dependencies:
 
@@ -33,7 +33,7 @@ For climate downloads:
 python -m pip install cdsapi
 ```
 
-Create a CDS account, configure API credentials and accept the relevant dataset licences following the [CDS API instructions](https://cds.climate.copernicus.eu/how-to-api). Never commit API credentials to the repository.
+Create a CDS account, configure API credentials and accept the relevant dataset licences following the [CDS API instructions](https://cds.climate.copernicus.eu/how-to-api). 
 
 ## Data sources
 
