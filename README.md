@@ -44,7 +44,6 @@ Create a CDS account, configure API credentials and accept the relevant dataset 
 | [Mosquito Alert sampling effort](https://github.com/Mosquito-Alert/sampling_effort_data) | Effort-based pseudo-absence generation; the preparation script applies a third-quartile effort threshold. |
 | [CORINE Land Cover 2018](https://land.copernicus.eu/en/products/corine-land-cover/clc2018/download-by-area) | Land-cover proportions aggregated to the ERA5-Land grid. |
 | [ERA5-Land](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) | Temperature and precipitation; May–September rainfall for 2012–2023 and monthly climate for 2024. |
-| [CMIP6](https://cds.climate.copernicus.eu/datasets/projections-cmip6) | Separate download utility for EC-Earth3-CC, SSP2-4.5, monthly projections for 2050; not required by the supplied 2024 mapping scripts. |
 | Laboratory literature | Thermal traits from Marini et al., Reuss et al. and Jamesina Scott (2003); see the source links in the thermal scripts. |
 | ECDC distribution status | Regional comparison of model suitability with recorded species status. |
 | Eurostat / GISCO and Natural Earth | Geographic boundaries and spatial masking. |
@@ -84,7 +83,6 @@ Several scripts contain absolute Linux or Windows paths and use both `Heavy_file
 | `00_dowload_process_MA_reports.R` | Reads previously downloaded JSON reports, filters adult records by species and saves `japonicus_reports_MA.Rds` and `koreicus_reports_MA.Rds`. A later section combines trap presences and existing suitability maps. |
 | `00_Preparing_MA_data.R` | Assigns reports to grid cells and generates effort-based pseudo-absences; saves `aedes_ma_with_pseudo_Q3.rds`. |
 | `00_Preparing_PA_data.R` | Harmonises surveillance records, removes duplicates, handles trapping effort and aggregates observations to grid cells; saves `ae_jap_kor_cleaned.rds` and `ae_jap_kor_traps_reduced.rds`. |
-| `01_download_CMIP6.py` | Downloads monthly 2050 CMIP6 temperature and precipitation projections. |
 | `01_Preparing_land_cover.R` | Resamples CORINE categories to the ERA5-Land template, computes land-cover proportions and saves category rasters and `df_perc_landcover_EU.Rds`. |
 | `02_download_ERA5LAnd.py` | Downloads ERA5-Land GRIB files; the active configuration requests 2024 precipitation at 00:00 UTC. |
 | `030_thermal_responses_japonicus.R` | Fits thermal traits for *Ae. japonicus*, compares candidate functions using AIC and saves `thermal_japonicus.rds` and figures. |
