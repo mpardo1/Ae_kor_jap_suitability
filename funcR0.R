@@ -109,7 +109,7 @@ R0_func_kor <- function(Te, rain,lc){
       R0 <- 0
       # print("divided by 0")
     }else{
-      R0 <- (lc*(f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE)))^(1/3)
+      R0 <- (lc*(f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE))) 
     }
   }
   return(R0)
@@ -133,7 +133,7 @@ R0_func_kor_only_temp <- function(Te){
     if((dL+deltaL) < 1.e-9 | (h*dE+deltaE) < 1.e-9){
       R0 <- 0
     }else{
-      R0 <- ((f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE)))^(1/3)
+      R0 <- ((f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE))) 
     }
   }
   return(R0)
@@ -159,7 +159,7 @@ R0_func_kor_lc_hat <- function(Te, rain,lc){
       R0 <- 0
       # print("divided by 0")
     }else{
-      R0 <- ((f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE)))^(1/3)
+      R0 <- ((f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE))) 
     }
   }
   return(R0)
@@ -184,7 +184,32 @@ R0_func_kor_nolc_sig <- function(Te, rain){
       R0 <- 0
       # print("divided by 0")
     }else{
-      R0 <- ((f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE)))^(1/3)
+      R0 <- ((f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE))) 
+    }
+  }
+  return(R0)
+}
+
+# R0 function by temperature and rainfall:
+R0_func_kor_sig <- function(Te, rain,lc){
+  if(is.na(Te) | is.na(rain)){
+    R0 <- NA
+  }else{
+    a <- a_f_kor(Te)
+    f <- f_val
+    
+    deltaa <- lf_f_kor(Te)
+    dE <- dE_f_kor(Te)
+    probla <- pLA_f_kor(Te)
+    h <- h_f_kor_sig(rain)
+    deltaE = deltaE_f_kor(Te)
+    deltaL <- deltaL_f_kor(Te)
+    dL <- dL_f_kor(Te)
+    if((dL+deltaL) < 1.e-9 | (h*dE+deltaE) < 1.e-9){
+      R0 <- 0
+      # print("divided by 0")
+    }else{
+      R0 <- ((lc*f*a*deltaa)*(dL/(dL+deltaL))*(h*dE/(h*dE+deltaE)))
     }
   }
   return(R0)
@@ -214,8 +239,8 @@ R0_func_jap <- function(Te, rain,lc){
     if(dL == 0 | f == 0 | a == 0 | dE == 0 |  Te<0){
       R0 <- 0
     }else{
-      R0 <- (lc*(f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE)))^(1/3)
-      
+      R0 <- (lc*(f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE))) 
+
     }
   }
   return(R0)
@@ -239,7 +264,7 @@ R0_func_jap_only_temp <- function(Te){
     if(dL == 0 | f == 0 | a == 0 | dE == 0 |  Te<0){
       R0 <- 0
     }else{
-      R0 <- ((f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE)))^(1/3)
+      R0 <- ((f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE))) 
       
     }
   }
@@ -263,7 +288,8 @@ R0_func_jap_lc_hat <- function(Te, rain,lc){
     if(dL == 0 | f == 0 | a == 0 | dE == 0 |  Te<0){
       R0 <- 0
     }else{
-      R0 <- ((f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE)))^(1/3)
+      R0 <- ((f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE))) 
+
       
     }
   }
@@ -287,10 +313,33 @@ R0_func_jap_nolc_sig <- function(Te, rain){
     if(dL == 0 | f == 0 | a == 0 | dE == 0 |  Te<0){
       R0 <- 0
     }else{
-      R0 <- ((f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE)))^(1/3)
-      
+      R0 <- ((f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE))) 
+
     }
   }
   return(R0)
 }
 
+# R0 function only with cliamntic variables
+R0_func_jap_sig <- function(Te, rain,lc){
+  if(is.na(Te) | is.na(rain)){
+    R0 <- NA
+  }else{
+    a <- 1/12 # Paper de Ae. koreicus Marini et al (2019) media de dias
+    f <- f_val
+    
+    lf <- lf_f_jap(Te)
+    deltaL <- deltaL_f_jap(Te)
+    deltE = delta_E_jap(Te) 
+    dE <- dE_f_jap(Te)
+    dL <- dL_f_jap(Te)
+    h <- h_f_jap_sig(rain)#h_f_jap_sig(rain)
+    if(dL == 0 | f == 0 | a == 0 | dE == 0 |  Te<0){
+      R0 <- 0
+    }else{
+      R0 <- ((lc*f*a*lf)*(dL/(dL+(deltaL)))*(h*dE/(h*dE+deltE)))
+      
+    }
+  }
+  return(R0)
+}

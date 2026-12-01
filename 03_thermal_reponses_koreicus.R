@@ -949,6 +949,19 @@ ggarrange(plot_rib_lf + xlim(c(5,35)) +
             ylab(TeX("Larva mortality rate, \\delta$_L$")) +
             theme(text = element_text(size = sizelet)))
 
+# Save RDS with all figures
+saveRDS(
+  list(
+    lf = plot_rib_lf,
+    dE = plot_rib_dE,
+    deltaE = plot_rib_delta_E,
+    dL = plot_rib_dL,
+    deltaL = plot_rib_delta_L,
+    a = plot_rib_a
+  ),
+  "data/Heavy_files/thermal_koreicus.rds"
+)
+
 # Save the plots
 ggsave("/home/marta/Documentos/PHD/2025/Aedes_land/Plots/thermal_responses_kor.pdf",
        width = 11.5, height = 7.5)

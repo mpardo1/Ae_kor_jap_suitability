@@ -1,7 +1,6 @@
 ## Compute the thermal responses for Aedes Japonicus from literature data
 # compare also different functions and compute its AIC value
 rm(list= ls())
-library(thermPerf)
 library(ggplot2)
 library(tidyverse)
 library(nls2)
@@ -727,6 +726,18 @@ ggarrange(
           plotdeltaL_w + ylim(c(-0.7,2.2)) +
             theme(text = element_text(size = sizelet)) +
             ylab(TeX("Larva mortality rate, \\delta$_L$"))   )
+
+# Save Rds for later use
+saveRDS(
+  list(
+    lf = plotdeltaA_w,
+    dE = plotdEjap_w,
+    deltaE = plotdeltaE_w,
+    dL = plotdL_w,
+    deltaL = plotdeltaL_w
+  ),
+  "data/Heavy_files/thermal_japonicus.rds"
+)
 
 # Save panel
 ggsave("/home/marta/Documentos/PHD/2025/Aedes_land/Plots/thermal_responses_jap.png", 
