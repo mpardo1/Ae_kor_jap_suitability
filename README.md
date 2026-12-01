@@ -4,6 +4,7 @@ Code accompanying the manuscript **“Environmental Suitability of Aedes japonic
 
 ## Overview
 
+
 This repository implements a hybrid modelling framework for estimating the environmental suitability of two invasive mosquito species, *Aedes japonicus* and *Aedes koreicus*, across Europe. It combines literature-derived thermal responses, rainfall-dependent hatching functions and land-cover suitability estimated using random forests. These components are integrated into the mosquito reproduction number ($R_M$), which is used to characterise seasonal and spatial suitability. The analysis includes monthly maps for 2024, the number of suitable months per grid cell, and comparisons with surveillance observations and ECDC distribution status.
 
 $R_M$ describes mosquito population reproduction rather than pathogen transmission. In the unnormalised model, a month is classified as suitable when $R_M > 1$.
@@ -189,4 +190,4 @@ The supplied scripts represent an analysis workflow rather than a fully automate
 
 If using this code, please cite the accompanying manuscript, **“Environmental Suitability of Aedes japonicus and Aedes koreicus in Europe: A Hybrid Modeling Approach Using Multi-Source Data.”** Cite the original data providers and laboratory studies as appropriate.
 
-The manuscript DOI, author list, archived data location and software licence should be added when confirmed. Availability and redistribution permissions for third-party surveillance data must be checked with the respective providers. No licence or public archive is assumed here.
+
