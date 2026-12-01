@@ -52,7 +52,7 @@ The principal prepared observation input is `dataset_Pardo-Araujo_et_al_2025_vf.
 
 | Script | Purpose and principal outputs |
 | --- | --- |
-| `00_dowload_process_MA_reports.R` | Reads previously downloaded JSON reports, filters adult records by species and saves `japonicus_reports_MA.Rds` and `koreicus_reports_MA.Rds`. A later section combines trap presences and existing suitability maps. |
+| `00_dowload_process_MA_reports.R` | Reads previously downloaded JSON reports, filters adult records by species and saves `japonicus_reports_MA.Rds` and `koreicus_reports_MA.Rds`. |
 | `00_Preparing_MA_data.R` | Assigns reports to grid cells and generates effort-based pseudo-absences; saves `aedes_ma_with_pseudo_Q3.rds`. |
 | `00_Preparing_PA_data.R` | Harmonises surveillance records, removes duplicates, handles trapping effort and aggregates observations to grid cells; saves `ae_jap_kor_cleaned.rds` and `ae_jap_kor_traps_reduced.rds`. |
 | `01_Preparing_land_cover.R` | Resamples CORINE categories to the ERA5-Land template, computes land-cover proportions and saves category rasters and `df_perc_landcover_EU.Rds`. |
