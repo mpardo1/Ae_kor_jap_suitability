@@ -25,8 +25,6 @@ install.packages(c(
 ))
 ```
 
-`parallel` is included with R. Spatial packages may require GDAL, GEOS and PROJ system libraries. The random-forest script uses `sample.split()`; load `caTools` explicitly if it is not already available.
-
 For climate downloads:
 
 ```bash
